@@ -51,14 +51,16 @@ themeToggle?.addEventListener("click", () => {
 // Contact form -> Formspree (AJAX)
 const contactForm = document.getElementById("contactForm");
 const formNote = document.getElementById("formNote");
+const contactSubmit = contactForm?.querySelector('button[type="submit"]');
 
 contactForm?.addEventListener("submit", async (e) => {
   e.preventDefault();
+  if (contactSubmit.disabled) return;
 
-  formNote.textContent = "Envoi en cours...";
-  const formData = new FormData(contactForm);
-
+  contactSubmit.disabled = true;
   try {
+    formNote.textContent = "Envoi en cours...";
+    const formData = new FormData(contactForm);
     const res = await fetch(contactForm.action, {
       method: "POST",
       body: formData,
@@ -74,8 +76,10 @@ contactForm?.addEventListener("submit", async (e) => {
           ? `Erreur : ${data.errors[0].message}`
           : "Erreur : impossible d’envoyer le message.";
     }
-  } catch (err) {
+  } catch {
     formNote.textContent = "Erreur réseau. Réessaie plus tard.";
+  } finally {
+    contactSubmit.disabled = false;
   }
 });
 
