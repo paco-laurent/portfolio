@@ -7,6 +7,7 @@
   --muted: rgba(255,255,255,0.68);
   --border: rgba(255,255,255,0.12);
   --accent: #7c5cff;
+  --button-bg: #7654f5;
   --shadow: 0 20px 60px rgba(0,0,0,0.35);
 }
 
@@ -18,6 +19,7 @@
   --muted: rgba(0,0,0,0.62);
   --border: rgba(0,0,0,0.12);
   --accent: #5b4bff;
+  --button-bg: var(--accent);
   --shadow: 0 20px 60px rgba(0,0,0,0.12);
 }
 
@@ -130,7 +132,7 @@ img{ max-width:100%; display:block; }
   padding: 11px 14px;
   border-radius: 14px;
   border: 1px solid transparent;
-  background: var(--accent);
+  background: var(--button-bg);
   color: white;
   font-weight: 650;
   box-shadow: var(--shadow);
@@ -499,4 +501,16 @@ input:focus, textarea:focus{
     top: 15px;
     right: 15px;
   }
+}
+
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior: auto; }
+
+  .btn:hover,
+  .project-card:hover{ transform: none; }
+
+  .project-card,
+  .modal__close{ transition: none; }
+
+  .modal__content{ animation: none; }
 }

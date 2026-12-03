@@ -4,18 +4,20 @@ document.getElementById("year").textContent = new Date().getFullYear();
 // Mobile menu
 const navToggle = document.getElementById("navToggle");
 const navMenu = document.getElementById("navMenu");
+const navToggleLabel = document.getElementById("navToggleLabel");
+
+function setMenuOpen(isOpen) {
+  navMenu.classList.toggle("is-open", isOpen);
+  navToggle.setAttribute("aria-expanded", String(isOpen));
+  navToggleLabel.textContent = isOpen ? "Fermer le menu" : "Ouvrir le menu";
+}
 
 navToggle?.addEventListener("click", () => {
-  const isOpen = navMenu.classList.toggle("is-open");
-  navToggle.setAttribute("aria-expanded", String(isOpen));
+  setMenuOpen(!navMenu.classList.contains("is-open"));
 });
 
-// Close menu when clicking a link
 navMenu?.addEventListener("click", (e) => {
-  const a = e.target.closest("a");
-  if (!a) return;
-  navMenu.classList.remove("is-open");
-  navToggle?.setAttribute("aria-expanded", "false");
+  if (e.target.closest("a")) setMenuOpen(false);
 });
 
 // Theme toggle (persist in localStorage when available)
