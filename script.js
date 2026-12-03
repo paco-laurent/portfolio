@@ -88,6 +88,7 @@ contactForm?.addEventListener("submit", async (e) => {
 // Projects Modal
 const projectsData = [
   {
+    id: "musical-puzzle",
     title: "Musical puzzle",
     image: "assets/puzzle.png",
     description: "Jeu de puzzle musical collaboratif développé en React et TypeScript.",
@@ -115,10 +116,11 @@ const projectsData = [
     technologies: ["React", "TypeScript", "API REST", "localStorage"]
   },
   {
+    id: "gestion-tournois",
     title: "Gestion de tournois",
     image: "assets/tournois.png",
     description: "Application web de gestion de tournois pour établissements.",
-    details: "Application web de gestion de tournois personnalisé pour des établissements scolaires.",
+    details: "Application web personnalisée de gestion de tournois pour des établissements scolaires.",
     features: [
         "Analyse du besoin client",
         "Méthodologie Agile",
@@ -140,10 +142,11 @@ const projectsData = [
     technologies: ["SQL", "PHP/Symfony", "Bootstrap"]
   },
   {
+    id: "site-web-statique",
     title: "Site web statique",
     image: "assets/site.png",
     description: "Site responsive sur la santé.",
-    details: "Création d'un site web statique autour de la santé, ici du judo , avec un accent sur la qualité du code.",
+    details: "Création d'un site web statique autour de la santé, ici du judo, avec un accent sur la qualité du code.",
     features: [
         "Site responsive",
         "Formulaire de contact",
@@ -165,10 +168,11 @@ const projectsData = [
     technologies: ["HTML", "CSS"]
   },
   {
+    id: "visualisation-donnees",
     title: "Visualisation de données",
     image: "assets/graphique.png",
     description: "Stockage, interface et génération de graphiques.",
-    details: "Gestion d'une BDD avec automatisation des requêtes en python et interface graphique en C# pour générer des graphiques.",
+    details: "Gestion d'une BDD avec automatisation des requêtes en Python et interface graphique en C# pour générer des graphiques.",
     features: [
         "Création / modélisation de la BDD",
         "Requêtes automatisées en Python",
@@ -176,7 +180,7 @@ const projectsData = [
         "Génération de graphiques à partir des données"
     ],
     stack: [
-        "DB : SQL ",
+        "DB : SQL",
         "Backend : Python",
         "Frontend : C# WinForms"
     ],
@@ -188,10 +192,11 @@ const projectsData = [
     technologies: ["SQL", "Python", "C#"]
   },
   {
+    id: "jeu-de-plateau",
     title: "Jeu de plateau",
     image: "assets/lowatem.png",
-    description: "Application pour gérer des parties de jeu de plateau et création d'une IA.",
-    details: "Une application Java pour gérer des parties de jeu de plateau et création d'une IA pour y jouer.",
+    description: "Application pour gérer des parties de jeu de plateau et créer une IA.",
+    details: "Une application Java pour gérer des parties de jeu de plateau et créer une IA qui y joue.",
     features: [
       "Gestion des joueurs",
       "Suivi des scores",
@@ -209,6 +214,7 @@ const projectsData = [
     technologies: ["Java"]
   },
   {
+    id: "visualisation-graphe",
     title: "Visualisation de graphe",
     image: "assets/graphes.png",
     description: "Outil interactif pour visualiser des graphes.",
@@ -223,18 +229,19 @@ const projectsData = [
     learning: [
       "Manipulation de données",
       "Création de visualisations",
-      "Implementation d'algorithmes de graphes"
+      "Implémentation d'algorithmes de graphes"
     ],
     technologies: ["Java"]
   },
   {
+    id: "installation-poste",
     title: "Installation de poste",
     image: "assets/vm.png",
-    description: "Installation et configuration d'une machine virtuelle sous linux.",
-    details: "Installation et configuration d'une machine virtuelle sous linux sous contraintes de stockage, et rédaction d'un manuelle technique.",
+    description: "Installation et configuration d'une machine virtuelle sous Linux.",
+    details: "Installation et configuration d'une machine virtuelle sous Linux avec des contraintes de stockage, puis rédaction d'un manuel technique.",
     features: [
       "Configuration réseau",
-      "Installation de linux",
+      "Installation de Linux",
       "Optimisation de l'espace de stockage",
       "Rédaction d'un manuel technique détaillé"
     ],
@@ -245,7 +252,7 @@ const projectsData = [
     learning: [
         "Configuration de Linux",
         "Avantages et inconvénients des machines virtuelles",
-        "Redaction technique"
+        "Rédaction technique"
     ],
     technologies: ["Bash", "Linux"]
   }
@@ -256,45 +263,35 @@ const modalOverlay = document.getElementById("modalOverlay");
 const modalClose = document.getElementById("modalClose");
 const modalBody = document.getElementById("modalBody");
 
-function openProjectModal(index) {
-  const project = projectsData[index];
+function renderProjectList(title, items, prefix = "") {
+  return `
+    <div class="modal__section">
+      <h3>${title}</h3>
+      <ul>${items.map(item => `<li>${prefix}${item}</li>`).join("")}</ul>
+    </div>
+  `;
+}
+
+function openProjectModal(projectId) {
+  const project = projectsData.find(item => item.id === projectId);
   if (!project) return;
 
   modalBody.innerHTML = `
-    <div style="margin-bottom: 24px;">
-      ${project.image ? `<img src="${project.image}" alt="${project.title}" style="width: 100%; height: 250px; object-fit: cover; border-radius: 16px; margin-bottom: 16px; border: 1px solid var(--border);">` : `<div style="width: 100%; height: 250px; background: var(--card); border-radius: 16px; margin-bottom: 16px; border: 1px solid var(--border);"></div>`}
-      <h2 style="margin: 0 0 8px; font-size: 1.8rem;">${project.title}</h2>
-      <p style="margin: 0 0 12px; color: var(--muted);">${project.description}</p>
-      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-        ${project.technologies.map(tech => `<span class="tag">${tech}</span>`).join('')}
+    <div class="modal__intro">
+      ${project.image ? `<img class="modal__image" src="${project.image}" alt="${project.title}">` : `<div class="modal__image" aria-hidden="true"></div>`}
+      <h2>${project.title}</h2>
+      <p class="modal__description">${project.description}</p>
+      <div class="modal__tags">
+        ${project.technologies.map(tech => `<span class="tag">${tech}</span>`).join("")}
       </div>
     </div>
-
-    <div style="border-top: 1px solid var(--border); padding-top: 16px; margin-top: 16px;">
-      <h3 style="margin-top: 0; margin-bottom: 12px; font-size: 1.2rem;">Résumé</h3>
-      <p style="margin: 0; color: var(--muted);">${project.details}</p>
+    <div class="modal__section">
+      <h3>Résumé</h3>
+      <p>${project.details}</p>
     </div>
-
-    <div style="border-top: 1px solid var(--border); padding-top: 16px; margin-top: 16px;">
-      <h3 style="margin-top: 0; margin-bottom: 12px; font-size: 1.2rem;">Fonctionnalités</h3>
-      <ul style="margin: 0; padding-left: 20px; color: var(--muted);">
-        ${project.features.map(feat => `<li style="margin: 6px 0;">✔ ${feat}</li>`).join('')}
-      </ul>
-    </div>
-
-    <div style="border-top: 1px solid var(--border); padding-top: 16px; margin-top: 16px;">
-      <h3 style="margin-top: 0; margin-bottom: 12px; font-size: 1.2rem;">Stack & outils</h3>
-      <ul style="margin: 0; padding-left: 20px; color: var(--muted);">
-        ${project.stack.map(item => `<li style="margin: 6px 0;">${item}</li>`).join('')}
-      </ul>
-    </div>
-
-    <div style="border-top: 1px solid var(--border); padding-top: 16px; margin-top: 16px;">
-      <h3 style="margin-top: 0; margin-bottom: 12px; font-size: 1.2rem;">Ce que j'ai appris</h3>
-      <ul style="margin: 0; padding-left: 20px; color: var(--muted);">
-        ${project.learning.map(item => `<li style="margin: 6px 0;">${item}</li>`).join('')}
-      </ul>
-    </div>
+    ${renderProjectList("Fonctionnalités", project.features, "✔ ")}
+    ${renderProjectList("Stack & outils", project.stack)}
+    ${renderProjectList("Ce que j'ai appris", project.learning)}
   `;
 
   projectModal.classList.add("is-open");
@@ -308,17 +305,13 @@ function closeProjectModal() {
 
 // Event listeners for project cards
 document.querySelectorAll(".project-card").forEach(card => {
-  card.addEventListener("click", () => {
-    const projectIndex = card.getAttribute("data-project");
-    openProjectModal(parseInt(projectIndex));
-  });
+  const openCard = () => openProjectModal(card.dataset.project);
 
-  // Keyboard support for accessibility
+  card.addEventListener("click", openCard);
   card.addEventListener("keydown", (e) => {
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
-      const projectIndex = card.getAttribute("data-project");
-      openProjectModal(parseInt(projectIndex));
+      openCard();
     }
   });
 });

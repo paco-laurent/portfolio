@@ -407,27 +407,54 @@ img{ max-width:100%; display:block; }
   color: var(--text);
 }
 
-.modal__body h2{
-  margin-top: 0;
+.modal__intro{ margin-bottom: 24px; }
+
+.modal__image{
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 16px;
   margin-bottom: 16px;
+  border: 1px solid var(--border);
+  background: var(--card);
+}
+
+.modal__body h2{
+  margin: 0 0 8px;
   font-size: 1.8rem;
 }
 
-.modal__body h3{
-  margin-top: 20px;
-  margin-bottom: 10px;
+.modal__description{ margin: 0 0 12px; }
+
+.modal__tags{
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.modal__section{
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+  margin-top: 16px;
+}
+
+.modal__section h3{
+  margin: 0 0 12px;
   font-size: 1.2rem;
 }
 
-.modal__body ul{
-  margin: 10px 0;
+.modal__section p{ margin: 0; }
+
+.modal__description,
+.modal__section p,
+.modal__section ul{ color: var(--muted); }
+
+.modal__section ul{
+  margin: 0;
   padding-left: 20px;
 }
 
-.modal__body li{
-  margin: 6px 0;
-  color: var(--muted);
-}
+.modal__section li{ margin: 6px 0; }
 
 /* ========== Contact ========== */
 .contact{ display:grid; gap: 16px; }
