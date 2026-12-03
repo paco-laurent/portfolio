@@ -18,22 +18,34 @@ navMenu?.addEventListener("click", (e) => {
   navToggle?.setAttribute("aria-expanded", "false");
 });
 
-// Theme toggle (persist in localStorage)
+// Theme toggle (persist in localStorage when available)
 const themeToggle = document.getElementById("themeToggle");
 
 function applyTheme(theme) {
   document.documentElement.setAttribute("data-theme", theme);
-  themeToggle.textContent = theme === "light" ? "☀️" : "🌙";
+  if (themeToggle) {
+    themeToggle.textContent = theme === "light" ? "☀️" : "🌙";
+  }
 }
 
-const savedTheme = localStorage.getItem("theme");
-applyTheme(savedTheme || "dark");
+let savedTheme;
+try {
+  savedTheme = localStorage.getItem("theme");
+} catch {
+  // Use the default theme when browser storage is unavailable.
+}
+applyTheme(savedTheme === "light" ? "light" : "dark");
 
 themeToggle?.addEventListener("click", () => {
-  const current = document.documentElement.getAttribute("data-theme") || "dark";
-  const next = current === "dark" ? "light" : "dark";
-  localStorage.setItem("theme", next);
+  const current = document.documentElement.getAttribute("data-theme");
+  const next = current === "light" ? "dark" : "light";
   applyTheme(next);
+
+  try {
+    localStorage.setItem("theme", next);
+  } catch {
+    // The theme still works for the current page.
+  }
 });
 
 // Contact form -> Formspree (AJAX)
