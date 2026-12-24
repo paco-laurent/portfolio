@@ -500,3 +500,55 @@ div.modal__image { aspect-ratio: 16 / 9; }
   .project-card:first-child { grid-template-columns: 1fr; }
   .project-card:first-child img { grid-row: auto; margin-bottom: .55rem; }
 }
+
+/* Galerie MacroTrack */
+.project-card[data-project="macrotrack"] .project-card__image {
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+  object-position: center;
+  background: var(--subtle);
+}
+
+.modal__content:has(.project-gallery) {
+  width: min(100%, 70rem);
+}
+
+.project-gallery {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .75rem;
+  padding-bottom: .5rem;
+}
+
+.project-gallery figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.project-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+}
+
+.project-gallery figcaption {
+  margin-top: .5rem;
+  color: var(--muted);
+  font-size: .85rem;
+  text-align: center;
+}
+
+@media (max-width: 700px) {
+  .project-gallery {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(78%, 18rem);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-inline: contain;
+  }
+
+  .project-gallery figure { scroll-snap-align: start; }
+}

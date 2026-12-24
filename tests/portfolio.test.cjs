@@ -187,12 +187,12 @@ for (const [description, options, expected] of [
   });
 }
 
-test('the seven cards open the matching project by click, Enter and Space', () => {
+test('the eight cards open the matching project by click, Enter and Space', () => {
   assert.deepEqual(cards.map(card => card.id).sort(), [
-    'gestion-tournois', 'installation-poste', 'jeu-de-plateau', 'musical-puzzle',
+    'gestion-tournois', 'installation-poste', 'jeu-de-plateau', 'macrotrack', 'musical-puzzle',
     'site-web-statique', 'visualisation-donnees', 'visualisation-graphe'
   ]);
-  assert.equal(new Set(cards.map(card => card.title)).size, 7);
+  assert.equal(new Set(cards.map(card => card.title)).size, 8);
 
   const page = portfolio();
   const { projectModal, modalBody, modalClose, modalOverlay } = page.elements;
@@ -277,3 +277,20 @@ for (const [description, respond, expected] of [
     assert.match(page.elements.formNote.textContent, expected);
   });
 }
+
+test('MacroTrack appears first with four local screenshots and no external links', () => {
+  assert.equal(cards[0].id, 'macrotrack');
+  const page = portfolio();
+  page.cardNodes[0].handlers.click();
+  const content = page.elements.modalBody.innerHTML;
+  assert.match(content, /class="project-gallery"/);
+  const images = Array.from(content.matchAll(/<img[^>]*src="([^"]+)"/g), match => match[1]);
+  assert.deepEqual(images, [
+    'assets/macrotrack-accueil.png',
+    'assets/macrotrack-journal.png',
+    'assets/macrotrack-aliments.png',
+    'assets/macrotrack-statistiques.png'
+  ]);
+  images.forEach(image => assert.ok(existsSync(resolve(root, image)), image));
+  assert.doesNotMatch(content, /<a\b|[–—]/);
+});

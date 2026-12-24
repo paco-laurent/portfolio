@@ -7,8 +7,10 @@ alternance en cycle ingénieur à partir de septembre 2027.
 ## Architecture et contenu
 - Conserver HTML, CSS et JavaScript natifs, sans dépendance ni compilation.
 - Préserver l’identité graphique, les deux thèmes et les composants existants.
-- Conserver les sept projets et les associations entre cartes, images et modales.
-  N’ajouter ni MacroTrack ni projet hors du périmètre validé.
+- Conserver les huit projets et les associations entre cartes, images et modales.
+  MacroTrack est autorisé, avec quatre captures validées par Paco, sans lien
+  GitHub ni démonstration. Ne pas ajouter de projet hors du périmètre validé.
+- Ne pas utiliser de tirets longs dans les nouveaux contenus.
 - Utiliser les informations professionnelles validées par Paco comme référence.
   Ne rien inventer. Présenter les travaux en cours chez Planning Médical comme
   tels. Ne pas supprimer une compétence historique au seul motif qu’elle est

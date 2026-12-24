@@ -88,6 +88,43 @@ contactForm?.addEventListener("submit", async (e) => {
 // Projects Modal
 const projectsData = [
   {
+    id: "macrotrack",
+    title: "MacroTrack",
+    image: "assets/macrotrack-accueil.png",
+    description: "Application web progressive de suivi nutritionnel, projet personnel en développement.",
+    details: "Conception et développement d’une application de suivi nutritionnel adaptée aux ordinateurs et aux smartphones. Le projet couvre l’analyse des besoins, la définition des fonctionnalités, la modélisation des données, le développement, les tests et le déploiement.",
+    screenshots: [
+      { image: "assets/macrotrack-accueil.png", caption: "Accueil" },
+      { image: "assets/macrotrack-journal.png", caption: "Journal alimentaire" },
+      { image: "assets/macrotrack-aliments.png", caption: "Bibliothèque d’aliments" },
+      { image: "assets/macrotrack-statistiques.png", caption: "Statistiques" }
+    ],
+    features: [
+      "Journal alimentaire et gestion des repas",
+      "Bibliothèque d’aliments et portions personnalisées",
+      "Suivi des apports nutritionnels et des objectifs",
+      "Statistiques hebdomadaires et mensuelles",
+      "Import de repas au format JSON",
+      "Recherche de produits avec Open Food Facts",
+      "Authentification par e-mail et stockage des données",
+      "Installation sur smartphone en tant que PWA"
+    ],
+    stack: [
+      "React, TypeScript et Vite",
+      "Supabase Auth et PostgreSQL",
+      "API Open Food Facts",
+      "Vitest et Playwright",
+      "Vercel"
+    ],
+    learning: [
+      "Analyse des besoins et rédaction de spécifications",
+      "Architecture d’application web et modélisation de données",
+      "Intégration d’API REST et gestion des droits d’accès",
+      "Tests automatisés et déploiement"
+    ],
+    technologies: ["React", "TypeScript", "Supabase", "PostgreSQL", "Vite", "Vercel"]
+  },
+  {
     id: "musical-puzzle",
     title: "Musical puzzle",
     image: "assets/puzzle.png",
@@ -272,13 +309,29 @@ function renderProjectList(title, items, prefix = "") {
   `;
 }
 
+function renderProjectScreenshots(screenshots) {
+  return `
+    <div class="modal__section">
+      <h3>Captures d’écran</h3>
+      <div class="project-gallery" tabindex="0" role="region" aria-label="Captures d’écran du projet">
+        ${screenshots.map(({ image, caption }) => `
+          <figure>
+            <img src="${image}" alt="MacroTrack : ${caption}" width="1170" height="2532">
+            <figcaption>${caption}</figcaption>
+          </figure>
+        `).join("")}
+      </div>
+    </div>
+  `;
+}
+
 function openProjectModal(projectId) {
   const project = projectsData.find(item => item.id === projectId);
   if (!project) return;
 
   modalBody.innerHTML = `
     <div class="modal__intro">
-      ${project.image ? `<img class="modal__image" src="${project.image}" alt="${project.title}">` : `<div class="modal__image" aria-hidden="true"></div>`}
+      ${project.screenshots ? "" : (project.image ? `<img class="modal__image" src="${project.image}" alt="${project.title}">` : `<div class="modal__image" aria-hidden="true"></div>`)}
       <h2>${project.title}</h2>
       <p class="modal__description">${project.description}</p>
       <div class="modal__tags">
@@ -289,6 +342,7 @@ function openProjectModal(projectId) {
       <h3>Résumé</h3>
       <p>${project.details}</p>
     </div>
+    ${project.screenshots ? renderProjectScreenshots(project.screenshots) : ""}
     ${renderProjectList("Fonctionnalités", project.features, "✔ ")}
     ${renderProjectList("Stack & outils", project.stack)}
     ${renderProjectList("Ce que j'ai appris", project.learning)}
