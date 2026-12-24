@@ -286,11 +286,23 @@ test('MacroTrack appears first with four local screenshots and no external links
   assert.match(content, /class="project-gallery"/);
   const images = Array.from(content.matchAll(/<img[^>]*src="([^"]+)"/g), match => match[1]);
   assert.deepEqual(images, [
-    'assets/macrotrack-accueil.png',
-    'assets/macrotrack-journal.png',
-    'assets/macrotrack-aliments.png',
-    'assets/macrotrack-statistiques.png'
+    'assets/macrotrack-accueil.jpeg',
+    'assets/macrotrack-journal.jpeg',
+    'assets/macrotrack-aliments.jpeg',
+    'assets/macrotrack-statistiques.jpeg'
   ]);
   images.forEach(image => assert.ok(existsSync(resolve(root, image)), image));
   assert.doesNotMatch(content, /<a\b|[–—]/);
+});
+
+test('the page requests a fresh project script and opens MacroTrack from its image and text', () => {
+  assert.match(html, /<script src="script\.js\?v=[\w.-]+"><\/script>/);
+  const page = portfolio();
+  const card = page.cardNodes[0];
+  for (const tagName of ['IMG', 'H3', 'P', 'SPAN']) {
+    card.handlers.click({ target: { tagName }, currentTarget: card });
+    assert.equal(page.elements.projectModal.getAttribute('aria-hidden'), 'false');
+    assert.match(page.elements.modalBody.innerHTML, /<h2>MacroTrack<\/h2>/);
+    page.elements.modalClose.handlers.click();
+  }
 });

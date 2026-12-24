@@ -90,14 +90,14 @@ const projectsData = [
   {
     id: "macrotrack",
     title: "MacroTrack",
-    image: "assets/macrotrack-accueil.png",
+    image: "assets/macrotrack-accueil.jpeg",
     description: "Application web progressive de suivi nutritionnel, projet personnel en développement.",
     details: "Conception et développement d’une application de suivi nutritionnel adaptée aux ordinateurs et aux smartphones. Le projet couvre l’analyse des besoins, la définition des fonctionnalités, la modélisation des données, le développement, les tests et le déploiement.",
     screenshots: [
-      { image: "assets/macrotrack-accueil.png", caption: "Accueil" },
-      { image: "assets/macrotrack-journal.png", caption: "Journal alimentaire" },
-      { image: "assets/macrotrack-aliments.png", caption: "Bibliothèque d’aliments" },
-      { image: "assets/macrotrack-statistiques.png", caption: "Statistiques" }
+      { image: "assets/macrotrack-accueil.jpeg", width: 1170, height: 2311, caption: "Accueil" },
+      { image: "assets/macrotrack-journal.jpeg", width: 1170, height: 2293, caption: "Journal alimentaire" },
+      { image: "assets/macrotrack-aliments.jpeg", width: 1170, height: 2264, caption: "Bibliothèque d’aliments" },
+      { image: "assets/macrotrack-statistiques.jpeg", width: 1169, height: 2283, caption: "Statistiques" }
     ],
     features: [
       "Journal alimentaire et gestion des repas",
@@ -314,9 +314,9 @@ function renderProjectScreenshots(screenshots) {
     <div class="modal__section">
       <h3>Captures d’écran</h3>
       <div class="project-gallery" tabindex="0" role="region" aria-label="Captures d’écran du projet">
-        ${screenshots.map(({ image, caption }) => `
+        ${screenshots.map(({ image, caption, width, height }) => `
           <figure>
-            <img src="${image}" alt="MacroTrack : ${caption}" width="1170" height="2532">
+            <img src="${image}" alt="MacroTrack : ${caption}" width="${width}" height="${height}">
             <figcaption>${caption}</figcaption>
           </figure>
         `).join("")}
